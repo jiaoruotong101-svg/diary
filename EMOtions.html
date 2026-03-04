@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>情绪天气日记本</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>情绪 · 状态 · 天气 日记本</h1>
+      <p>用一点点文字，收藏每天的自己</p>
+    </header>
+
+    <section class="mood-form">
+      <div class="form-row">
+        <label for="date">日期</label>
+        <input type="date" id="date" />
+      </div>
+
+      <div class="form-row">
+        <label>心情</label>
+        <div class="chip-group" id="moodOptions">
+          <button data-mood="非常好">🥰</button>
+          <button data-mood="还不错">😊</button>
+          <button data-mood="一般般">😐</button>
+          <button data-mood="有点糟">😕</button>
+          <button data-mood="很难过">😢</button>
+          <button data-mood="兴奋">🤩</button>
+          <button data-mood="平静">😌</button>
+          <button data-mood="烦躁">😣</button>
+        </div>
+      </div>
+
+      <div class="form-row two-cols">
+        <div>
+          <label>状态</label>
+          <div class="chip-group" id="stateOptions">
+            <button data-state="精神饱满">✨</button>
+            <button data-state="有点累">😪</button>
+            <button data-state="压力有点大">💭</button>
+            <button data-state="生病中">🤒</button>
+            <button data-state="专注中">🎧</button>
+            <button data-state="放松休息">🛋️</button>
+          </div>
+        </div>
+        <div>
+          <label>天气</label>
+          <div class="chip-group" id="weatherOptions">
+            <button data-weather="晴">🌈</button>
+            <button data-weather="多云">⛅</button>
+            <button data-weather="雨">🌧</button>
+            <button data-weather="雪">❄</button>
+            <button data-weather="阴">☁</button>
+            <button data-weather="雷阵雨">⛈</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label for="energy">精力值（0-10）</label>
+        <div class="energy-row">
+          <input type="range" id="energy" min="0" max="10" value="6" />
+          <span id="energyLabel">6</span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label for="note">想说的话</label>
+        <textarea id="note" rows="3" placeholder="写点今天的感受吧……"></textarea>
+      </div>
+
+      <button id="saveBtn" class="primary-btn">保存今天的日记</button>
+    </section>
+
+    <section class="history">
+      <div class="history-header">
+        <h2>每日记录</h2>
+        <div class="filters">
+          <select id="filterMood">
+            <option value="">全部心情</option>
+            <option value="非常好">😄 非常好</option>
+            <option value="还不错">😊 还不错</option>
+            <option value="一般般">😐 一般般</option>
+            <option value="有点糟">😕 有点糟</option>
+            <option value="很难过">😢 很难过</option>
+            <option value="兴奋">🤩 兴奋</option>
+            <option value="平静">😌 平静</option>
+            <option value="烦躁">😣 烦躁</option>
+          </select>
+          <select id="filterWeather">
+            <option value="">全部天气</option>
+            <option value="晴">☀ 晴</option>
+            <option value="多云">⛅ 多云</option>
+            <option value="雨">🌧 雨</option>
+            <option value="雪">❄ 雪</option>
+            <option value="阴">☁ 阴</option>
+            <option value="雷阵雨">⛈ 雷阵雨</option>
+          </select>
+          <button id="clearFilter" class="ghost-btn">重置</button>
+        </div>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+  </div>
+
+  <template id="historyItemTemplate">
+    <div class="history-item">
+      <div class="history-main">
+        <div class="history-date"></div>
+        <div class="history-tags">
+          <span class="tag tag-mood"></span>
+          <span class="tag tag-state"></span>
+          <span class="tag tag-weather"></span>
+          <span class="tag tag-energy"></span>
+        </div>
+      </div>
+      <div class="history-note"></div>
+      <button class="delete-btn">删除</button>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
